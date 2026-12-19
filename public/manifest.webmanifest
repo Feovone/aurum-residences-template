@@ -1,0 +1,13 @@
+{
+  "name": "Aurum Residences",
+  "short_name": "Aurum",
+  "description": "Pre-construction condo concierge template.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#03081e",
+  "icons": [
+    { "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}
