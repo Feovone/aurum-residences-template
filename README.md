@@ -18,13 +18,13 @@ npm run generate
 npx serve .output/public
 ```
 
-## Deploy to GitLab Pages
+## Deploy to GitHub Pages
 
-`.gitlab-ci.yml` holds one `pages` job that runs on the default branch:
+`.github/workflows/pages.yml` runs on every push to `main`:
 
 1. `npm ci`
-2. takes the path part of `$CI_PAGES_URL` (`/` for a unique domain, `/<project>/` otherwise) as `NUXT_APP_BASE_URL`, and the full URL as `NUXT_PUBLIC_SITE_URL` (used for canonical and Open Graph links)
-3. `nuxt generate`, then publishes `.output/public` as `dist`
+2. takes the Pages base path (`/<repo>/`) as `NUXT_APP_BASE_URL`, and the full Pages URL as `NUXT_PUBLIC_SITE_URL` (used for canonical and Open Graph links)
+3. `nuxt generate`, then deploys `.output/public` with `actions/deploy-pages`
 
 Every asset path from the content JSON (`/images`, `/video`, `/og`) and every CSS background goes through one helper (`shared/utils/asset-path.ts`), so the site works under a sub-path and at a domain root.
 
